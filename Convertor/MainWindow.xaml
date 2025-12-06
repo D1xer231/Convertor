@@ -6,6 +6,9 @@
         xmlns:local="clr-namespace:Convertor"
         mc:Ignorable="d"
         Style="{StaticResource MaterialDesignWindow}"
+        ResizeMode="CanResize"
+        MaxHeight="700"
+        MaxWidth="700"
         Title="MainWindow" Height="500" Width="400">
     <Grid>
         <Grid.Background>
@@ -43,18 +46,18 @@
             </Menu>
         </Grid>
         
+        <!-- Welcome text -->
+        <Grid Grid.Row="1">
+            
+        </Grid>
         <!-- Btns -->
         <Grid Grid.Row="2">
             <StackPanel>
-                <TextBlock Text="Choose right format:" HorizontalAlignment="Center" Margin="0, 0, 0, 20" FontSize="15"/>
-                <ComboBox Margin="30, 0, 30, 20" Height="30" VerticalAlignment="Top">
-                    <ComboBoxItem Content="Option 1"/>
-                    <ComboBoxItem Content="Option 2"/>
-                    <ComboBoxItem Content="Option 2"/>
-                </ComboBox>
-                <Button Content="Choose file" Margin="30, 20, 30, 0" BorderBrush="{x:Null}"/>
-                <Button Content="Convert" Margin="30, 20, 30, 0" BorderBrush="{x:Null}"/>
-                <Button Content="Donwload" Margin="30, 20, 30, 0" BorderBrush="{x:Null}"/>
+                <TextBlock Text="Choose right format:" HorizontalAlignment="Center" Margin="0, 0, 0, 20" FontSize="15" Foreground="White"/>
+                <ComboBox Margin="30, 0, 30, 20" Height="30" VerticalAlignment="Top" SelectedIndex="0" Foreground="White" ItemsSource="{Binding FileFormats}" SelectedItem="{Binding SelectedFormat}"/>
+                <Button Content="Choose file" Margin="30, 20, 30, 0" BorderBrush="{x:Null}" Command="{Binding ChooseFileCommand}"/>
+                <Button Content="Convert" Margin="30, 20, 30, 0" BorderBrush="{x:Null}" Command="{Binding ConvertCommand}"/>
+                <Button Content="Donwload" Margin="30, 20, 30, 0" BorderBrush="{x:Null}" Command="{Binding SaveFileCommand}"/>
             </StackPanel>
         </Grid>
         
